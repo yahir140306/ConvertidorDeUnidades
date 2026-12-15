@@ -1,214 +1,91 @@
-import java.awt.*;
-import javax.swing.*;
-import java.awt.event.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.GridLayout;
+import java.util.function.Supplier;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
-public class VentanaMenu extends JFrame implements ActionListener{
-
-    private JButton longitud , superficie , volumen , upresion , energia , macroEnergeticas , potencia , temperatura;
-    private JButton salida;
-    private JMenuBar menuB;
-    private JMenu menu;
-    private JMenuItem hijo1 , hijo2 , hijo3 , hijo4 , hijo5;
-
-    //color a las letras .setForeground(Color.white);
+public class VentanaMenu extends JFrame {
+    private static final int WINDOW_WIDTH = 460;
+    private static final int WINDOW_HEIGHT = 400;
 
     public VentanaMenu() {
-        // partes del menu
-        setLayout(null);
-        setTitle("Menu - Convertirdor De Unidades  - 3EV - :)");
+        super("Convertidor de unidades");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+        setLocationRelativeTo(null);
 
-        JLabel nombre = new JLabel("Hecho: Yahir , Evelyn , Zury , Tania , Anahi");
-        nombre.setBounds(110 , 350 , 300 , 30);
-        add(nombre);
+        JPanel content = new JPanel(new BorderLayout(12, 16));
+        content.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 24, 16, 24));
+        setContentPane(content);
 
-        JLabel indicacion  = new JLabel("Conversor De Unidades.");
-        indicacion.setBounds(150 , 0 , 300  , 30);
-        add(indicacion);
+        JLabel title = new JLabel("Conversor de unidades", SwingConstants.CENTER);
+        content.add(title, BorderLayout.NORTH);
 
-        JLabel indicar = new JLabel("Escoja Una Opcion :)");
-        indicar.setBounds(160 , 20 , 300 , 30);
-        add(indicar);
+        JPanel options = new JPanel(new GridLayout(4, 2, 12, 12));
+        options.setOpaque(false);
+        addConverter(options, "Longitud", Longitud::new);
+        addConverter(options, "Superficie", Superficie::new);
+        addConverter(options, "Volumen", Volumen::new);
+        addConverter(options, "Presión", Presion::new);
+        addConverter(options, "Energía", Energia::new);
+        addConverter(options, "Energéticos", Energeticos::new);
+        addConverter(options, "Potencia", Potencia::new);
+        addConverter(options, "Temperatura", Temperatura::new);
+        content.add(options, BorderLayout.CENTER);
 
+        JPanel footer = new JPanel(new BorderLayout());
+        footer.setOpaque(false);
+        JLabel credits = new JLabel("Yahir, Evelyn, Zury, Tania y Anahi", SwingConstants.CENTER);
+        footer.add(credits, BorderLayout.CENTER);
+        JButton exitButton = new JButton("Salir");
+        exitButton.addActionListener(event -> dispose());
+        footer.add(exitButton, BorderLayout.EAST);
+        content.add(footer, BorderLayout.SOUTH);
 
-        menuB = new JMenuBar();
-        setJMenuBar(menuB);
-
-        menu = new JMenu("Tema De Color");
-        menuB.add(menu);
-        
-            hijo1 = new JMenuItem("Negro");
-            hijo1.addActionListener(this);
-            menu.add(hijo1);
-
-            hijo2 = new JMenuItem("Blanco");
-            hijo2.addActionListener(this);
-            menu.add(hijo2);
-
-            hijo3 = new JMenuItem("Verde");
-            hijo3.addActionListener(this);
-            menu.add(hijo3);
-
-            hijo4 = new JMenuItem("Azul");
-            hijo4.addActionListener(this);
-            menu.add(hijo4);
-
-            hijo5 = new JMenuItem("Rojo");
-            hijo5.addActionListener(this);
-            menu.add(hijo5);
-
-
-        // opciones - botones
-        // izquierda
-        longitud = new JButton("Longitud");
-        longitud.setBounds(25 , 80 , 100 , 30);
-        add(longitud);
-        longitud.addActionListener(this);
-
-        superficie = new JButton("Superficie");
-        superficie.setBounds(25 , 150 , 100 , 30);
-        add(superficie);
-        superficie.addActionListener(this);
-
-        volumen = new JButton("Volumen");
-        volumen.setBounds(65 , 220 , 100 , 30);
-        add(volumen);
-        volumen.addActionListener(this);
-
-        // mitad
-        upresion = new JButton("U. De Presion");
-        upresion.setBounds(150 , 80 , 150 , 30);
-        add(upresion);
-        upresion.addActionListener(this);
-
-        energia = new JButton("Energia");
-        energia.setBounds(175 , 150 , 100 , 30);
-        add(energia);
-        energia.addActionListener(this);
-
-        macroEnergeticas = new JButton("Macro. Energeticas");
-        macroEnergeticas.setBounds(225 , 220 , 150 , 30);
-        add(macroEnergeticas);
-        macroEnergeticas.addActionListener(this);
-
-        // izquierda
-        potencia = new JButton("Potencia");
-        potencia.setBounds(325 , 80 , 100 , 30);
-        add(potencia);
-        potencia.addActionListener(this);
-
-        temperatura = new JButton("Temperatura");
-        temperatura.setBounds(300 , 150 , 125 , 30);
-        add(temperatura);
-        temperatura.addActionListener(this);
-
-        salida = new JButton("Salir");
-        salida.setBounds(325 , 25 , 100 , 30);
-        add(salida);
-        salida.addActionListener(this);
-
-        // llamar las ventanas de cada conversor
-
-        longitud.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-                Longitud ventana = new Longitud();
-                ventana.setBounds(500 , 100 , 450 , 450);
-                ventana.setVisible(true);
-            }
-        });
-
-        superficie.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-                Superficie ventana = new Superficie();
-                ventana.setBounds (500 , 100 , 450 , 450);
-                ventana.setVisible(true); 
-            }
-        });
-
-        volumen.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-                Volumen ventana = new Volumen();
-                ventana.setBounds(500 , 100 , 450 , 450);
-                ventana.setVisible(true);
-            }
-        });
-
-        upresion.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-                Presion ventana = new Presion();
-                ventana.setBounds(500 , 100 , 450 , 450);
-                ventana.setVisible(true);
-            }
-        });
-
-        energia.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-                Energia ventana = new Energia();
-                ventana.setBounds(500 , 100 , 450 , 450);
-                ventana.setVisible(true);
-            }
-        });
-
-        macroEnergeticas.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-            Energeticos ventana = new Energeticos();
-                ventana.setBounds(500 , 100 , 450 , 450);
-                ventana.setVisible(true);
-            }
-        });
-
-        potencia.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-                Potencia ventana = new Potencia();
-                ventana.setBounds(500 , 100 , 450 , 450);
-                ventana.setVisible(true);
-            }
-        });
-
-        temperatura.addActionListener( new ActionListener(){
-            public void actionPerformed (ActionEvent e) {
-                Temperatura ventana = new Temperatura();
-                ventana.setBounds(500 , 100 , 450 , 450);
-                ventana.setVisible(true);
-            }
-        });
-
+        setJMenuBar(createThemeMenu(content, title, credits));
     }
-    public void actionPerformed (ActionEvent e) {
 
-        Container f = this.getContentPane();
-
-        if (e.getSource() == hijo5) {
-            f.setBackground( new Color (255 , 0 , 0));
-        }
-        if (e.getSource() == hijo3) {
-            f.setBackground( new Color (0 , 255 , 0));
-        }
-        if (e.getSource() == hijo4) {
-            f.setBackground( new Color (0 , 0 , 255));
-        }
-        if (e.getSource() == hijo2) {
-            f.setBackground( new Color (255 , 255 , 255));
-        }
-        if (e.getSource() == hijo1) {
-            f.setBackground( new Color (0 , 0 ,0));
-        }
-
-
-        if (e.getSource() == salida) {
-            try {
-                Thread.sleep(0);
-                System.exit(0);
-            }
-            catch (Exception excep) {
-                System.exit(0);
-            }
-        }
+    private void addConverter(JPanel panel, String label, Supplier<? extends JFrame> windowFactory) {
+        JButton button = new JButton(label);
+        button.addActionListener(event -> windowFactory.get().setVisible(true));
+        panel.add(button);
     }
+
+    private JMenuBar createThemeMenu(JPanel content, JLabel title, JLabel credits) {
+        JMenuBar menuBar = new JMenuBar();
+        JMenu themeMenu = new JMenu("Tema");
+        String[] themeNames = { "Negro", "Blanco", "Verde", "Azul", "Rojo" };
+        Color[] themeColors = { Color.BLACK, Color.WHITE, Color.GREEN, Color.BLUE, Color.RED };
+
+        for (int index = 0; index < themeNames.length; index++) {
+            Color color = themeColors[index];
+            JMenuItem item = new JMenuItem(themeNames[index]);
+            item.addActionListener(event -> {
+                content.setBackground(color);
+                boolean darkBackground = 0.299 * color.getRed()
+                        + 0.587 * color.getGreen()
+                        + 0.114 * color.getBlue() < 128;
+                Color foreground = darkBackground ? Color.WHITE : Color.BLACK;
+                title.setForeground(foreground);
+                credits.setForeground(foreground);
+                content.repaint();
+            });
+            themeMenu.add(item);
+        }
+
+        menuBar.add(themeMenu);
+        return menuBar;
+    }
+
     public static void main(String[] args) {
-        VentanaMenu ventana = new VentanaMenu();
-        ventana.setBounds(500 , 100 , 450 , 450);
-        ventana.setVisible(true);
-        ventana.setResizable(false);
-        ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        SwingUtilities.invokeLater(() -> new VentanaMenu().setVisible(true));
     }
 }
